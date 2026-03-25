@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-glass-light: rgba(255, 255, 255, 0.1);
+  --color-glass-dark: rgba(0, 0, 0, 0.2);
+  --color-glass-border: rgba(255, 255, 255, 0.2);
+  --shadow-glass-dark: 0 0 15px rgba(0, 0, 0, 0.2);
+  --shadow-glass-light: 0 0 15px rgba(0, 0, 0, 0.05);
+}
+
+@layer base {
+  body {
+    @apply antialiased text-white m-0 p-0 overflow-x-hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #3b0764 50%, #000000 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+    min-height: 100vh;
+    transition: background-color 0.5s ease;
+  }
+}
+
+.light-mode-bg {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%) !important;
+  background-size: 200% 200%;
+  animation: gradientShift 10s ease infinite;
+  color: #0f172a !important;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.glass-panel {
+  @apply bg-white/10 backdrop-blur-lg border border-white/20 shadow-glass-dark rounded-2xl;
+}
+
+.light-mode-bg .glass-panel {
+  @apply bg-black/5 border-black/10 shadow-glass-light;
+}

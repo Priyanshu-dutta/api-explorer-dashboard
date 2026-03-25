@@ -1,0 +1,414 @@
+/* ===== CSS Variables (Light Theme) ===== */
+:root {
+    --bg-color: #f3f4f6;
+    --text-color: #1f2937;
+    --text-muted: #6b7280;
+    --card-bg: #ffffff;
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary-color: #e5e7eb;
+    --secondary-hover: #d1d5db;
+    --secondary-text: #374151;
+    --border-color: #e5e7eb;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --error-color: #ef4444;
+}
+
+/* ===== Dark Theme Variables ===== */
+[data-theme="dark"] {
+    --bg-color: #111827;
+    --text-color: #f9fafb;
+    --text-muted: #9ca3af;
+    --card-bg: #1f2937;
+    --primary-color: #6366f1;
+    --primary-hover: #4f46e5;
+    --secondary-color: #374151;
+    --secondary-hover: #4b5563;
+    --secondary-text: #f3f4f6;
+    --border-color: #374151;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* ===== Typography ===== */
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+/* ===== Header ===== */
+header {
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-content h1 {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: var(--text-color);
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+/* ===== Layout ===== */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* ===== Cards ===== */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h2 {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 1.5rem;
+}
+
+/* ===== Controls & Inputs ===== */
+.controls {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+}
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+.input-group button.btn {
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+.btn:hover {
+    transform: translateY(-1px);
+}
+.btn:active {
+    transform: translateY(1px);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.secondary-btn {
+    background-color: var(--secondary-color);
+    color: var(--secondary-text);
+}
+.secondary-btn:hover {
+    background-color: var(--secondary-hover);
+}
+
+/* ===== Output Area ===== */
+.output-container {
+    background-color: var(--bg-color);
+    border-radius: var(--radius-md);
+    min-height: 250px;
+    position: relative;
+    padding: 1rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+}
+.output-container.text-centric {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.output-container.user-centric {
+    justify-content: center;
+}
+
+.output {
+    width: 100%;
+    height: 100%;
+}
+.output.hidden {
+    display: none;
+}
+
+/* ===== Loader ===== */
+.loader-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(var(--card-bg), 0.7);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--secondary-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== Animations ===== */
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Specific API Data Styles ===== */
+/* Error Styling */
+.error-msg {
+    color: var(--error-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+/* Dog Output */
+.dog-image-wrapper {
+    width: 100%;
+    height: 200px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+.dog-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.dog-breed {
+    text-align: center;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--text-color);
+    margin: 0;
+}
+
+/* Joke Output */
+.joke-setup {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+.joke-punchline {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* User Output */
+.user-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+}
+.user-profile img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 0.5rem;
+}
+.user-profile h3 {
+    margin: 0;
+    color: var(--text-color);
+}
+.user-details {
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background-color: var(--card-bg);
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    width: 100%;
+    text-align: left;
+}
+.user-details li {
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.user-details i {
+    color: var(--primary-color);
+    width: 16px;
+    text-align: center;
+}
+
+/* Country Output */
+.country-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+.country-profile h3 {
+    margin: 0;
+}
+.country-flag {
+    width: auto;
+    height: 60px;
+    border-radius: 4px;
+    box-shadow: var(--shadow-sm);
+    margin: 0.5rem 0;
+}
+.country-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+    text-align: left;
+    background-color: var(--card-bg);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+}
+.country-details div {
+    display: flex;
+    flex-direction: column;
+}
+.country-details span:first-child {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+.country-details span:last-child {
+    font-weight: 500;
+}
+
+/* Additional layout spacing */
+.actions {
+    margin-top: auto;
+}
+.actions.hidden {
+    display: none;
+}
+
+/* Responsive fixes */
+@media (max-width: 640px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}

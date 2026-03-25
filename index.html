@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public API Playground</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><i class="fa-solid fa-code"></i> Public API Playground</h1>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 1. Dog Finder Card -->
+        <section class="card" id="dog-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-dog"></i> Dog Finder</h2>
+            </div>
+            <div class="card-body">
+                <div class="controls">
+                    <button id="btn-get-dog" class="btn primary-btn">Get Dog</button>
+                </div>
+                <div class="output-container">
+                    <div class="loader-overlay" id="loader-dog" style="display: none;">
+                        <span class="spinner"></span>
+                    </div>
+                    <div id="output-dog" class="output hidden fade-in">
+                        <!-- Data will be injected here -->
+                    </div>
+                </div>
+                <div class="actions hidden" id="actions-dog">
+                     <button id="btn-copy-dog" class="btn secondary-btn"><i class="fa-regular fa-copy"></i> Copy Image URL</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Joke Generator Card -->
+        <section class="card" id="joke-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-face-laugh-squint"></i> Joke Generator</h2>
+            </div>
+            <div class="card-body">
+                <div class="controls">
+                    <button id="btn-get-joke" class="btn primary-btn">Get Joke</button>
+                </div>
+                <div class="output-container text-centric">
+                    <div class="loader-overlay" id="loader-joke" style="display: none;">
+                        <span class="spinner"></span>
+                    </div>
+                    <div id="output-joke" class="output hidden fade-in">
+                        <!-- Data will be injected here -->
+                    </div>
+                </div>
+                <div class="actions hidden" id="actions-joke">
+                    <button id="btn-next-joke" class="btn secondary-btn">Next Joke <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Random User Profile Card -->
+        <section class="card" id="user-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-address-card"></i> Random User</h2>
+            </div>
+            <div class="card-body">
+                <div class="controls">
+                    <button id="btn-get-user" class="btn primary-btn">Get User</button>
+                </div>
+                <div class="output-container user-centric">
+                    <div class="loader-overlay" id="loader-user" style="display: none;">
+                        <span class="spinner"></span>
+                    </div>
+                    <div id="output-user" class="output hidden fade-in">
+                        <!-- Data will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Country Info Explorer Card -->
+        <section class="card" id="country-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-globe"></i> Country Explorer</h2>
+            </div>
+            <div class="card-body">
+                <div class="controls input-group">
+                    <input type="text" id="input-country" placeholder="Enter country name (e.g. Japan)">
+                    <button id="btn-search-country" class="btn primary-btn"><i class="fa-solid fa-search"></i></button>
+                </div>
+                <div class="output-container text-centric">
+                    <div class="loader-overlay" id="loader-country" style="display: none;">
+                        <span class="spinner"></span>
+                    </div>
+                    <div id="output-country" class="output hidden fade-in">
+                        <!-- Data will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
